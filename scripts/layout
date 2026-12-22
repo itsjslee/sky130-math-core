@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+docker run --rm --platform linux/arm64 --network none -v "$HOME/.ciel:/pdk:ro" -v "$PWD:/work" -w /work --entrypoint librelane ghcr.io/librelane/librelane:3.0.19 --manual-pdk --pdk-root /pdk --pdk sky130A -j 4 "$@" "${LAYOUT_CONFIG:-config.json}"

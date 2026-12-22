@@ -1,0 +1,7 @@
+.venv/
+.venv-fault/
+build/
+runs/
+__pycache__/
+*.vcd
+.DS_Store

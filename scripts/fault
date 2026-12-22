@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+envdir="$(cd "$(dirname "$0")/../.venv-fault" && pwd)"
+unset PYTHONHOME PYTHONPATH
+export PATH="$envdir/bin:$PATH"
+export PYTHONHOME="$(python -c 'import sys; print(sys.base_prefix)')"
+export PYTHONPATH="$envdir/lib/python3.12/site-packages"
+exec "$envdir/bin/fault" "$@"

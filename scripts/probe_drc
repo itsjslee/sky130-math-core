@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+docker run --rm --network none -v "$HOME/.ciel:/pdk:ro" -v "$PWD:/work" -w /work --entrypoint klayout ghcr.io/librelane/librelane:3.0.19 -b -zz -r /pdk/sky130A/libs.tech/klayout/drc/sky130A_mr.drc -rd input="/work/$1/probe/math_probe.gds" -rd topcell=math_probe -rd report="/work/$1/probe/check.lyrdb" -rd feol=1 -rd beol=1 -rd floating_metal=0 -rd offgrid=1 -rd seal=1 -rd threads=4
+.venv/bin/python - "$1/probe/check.lyrdb" <<'PY'
+import sys,xml.etree.ElementTree as ET
+from collections import Counter
+counts=Counter(i.findtext('category') for i in ET.parse(sys.argv[1]).iter('item'))
+print('DRC markers:',sum(counts.values()), counts)
+sys.exit(bool(counts))
+PY

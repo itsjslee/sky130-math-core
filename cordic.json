@@ -1,0 +1,12 @@
+{
+  "DESIGN_NAME": "cordic",
+  "VERILOG_FILES": ["dir::rtl/cordic.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 33.333,
+  "RSZ_CORNERS": ["max_ss_100C_1v60"],
+  "CTS_SINK_CLUSTERING_SIZE": 6,
+  "CTS_DISTANCE_BETWEEN_BUFFERS": 60,
+  "RUN_POST_GRT_DESIGN_REPAIR": true,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 25,
+  "FP_CORE_UTIL": 40
+}

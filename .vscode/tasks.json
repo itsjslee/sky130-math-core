@@ -1,0 +1,13 @@
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "Test RV32 ALU and synthesize",
+    "type": "process",
+    "command": "/usr/bin/make",
+    "args": ["check"],
+    "options": {"cwd": "${workspaceFolder}", "env": {"PATH": "/opt/homebrew/bin:${env:PATH}"}},
+    "group": {"kind": "build", "isDefault": true},
+    "problemMatcher": [],
+    "presentation": {"reveal": "always", "clear": true}
+  }]
+}

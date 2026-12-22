@@ -1,0 +1,7 @@
+{
+  "DESIGN_NAME": "alu_demo",
+  "VERILOG_FILES": ["dir::rtl/rv32_alu.v", "dir::rtl/alu_demo.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 33.333,
+  "FP_CORE_UTIL": 40
+}
