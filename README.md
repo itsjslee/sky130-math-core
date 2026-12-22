@@ -2,6 +2,8 @@
 
 A small digital chip designed and laid out on an Apple Silicon Mac with open source tools. The integrated core contains a registered 32-bit RISC-V style ALU and three 16-bit fixed point sine/cosine CORDIC engines. A 16-bit command interface selects one engine at a time. The final exploration layout adds 40 signal probe pads and eight supply pads around the core.
 
+An additional **RTL simulation prototype** now includes a small RV32I CPU, on-chip memories and a memory-mapped connection to the math core. It is available through a local browser frontend. This CPU has **not** been included in the measured SKY130 layout; all physical results below still describe the math core alone.
+
 ![Integrated die rendered from the final GDS](docs/die.png)
 
 ## What is implemented
@@ -14,7 +16,13 @@ A small digital chip designed and laid out on an Apple Silicon Mac with open sou
 | Clock gated pipeline | Pipelined CORDIC with 17 SKY130 integrated clock gates | One pair per cycle after filling |
 | `math_core` | Shared 16-bit command, data, status and result interface | One outstanding command |
 
-The integrated command interface accepts one outstanding request. It therefore does not expose the pipelines' peak streaming throughput. There is no complete RISC-V CPU, memory, embedded FPGA, scan chain or package design in this repository.
+The integrated command interface accepts one outstanding request. It therefore does not expose the pipelines' peak streaming throughput. The new CPU is a small simulation prototype; there is no CPU physical layout, embedded FPGA, scan chain or package design in this repository.
+
+## Browser explorer and CPU prototype
+
+Run `python3 app/server.py` and open [http://127.0.0.1:8765](http://127.0.0.1:8765). The app serves locally and invokes Icarus Verilog for each run. It has a math command editor, a machine-code editor, cycle traces, registers, the probe image and architecture comparisons. It needs `iverilog`, `vvp` and the SKY130 cell Verilog files installed at the path shown in the Makefile. Override that path with `SKY_VERILOG` if needed. Run `python3 tests/test_math_soc.py` for a quick CPU and peripheral check.
+
+`rtl/math_soc.v` implements an unpipelined RV32I teaching core with 64 program words and 64 data words. Program words load through a simulation/programming port while reset is asserted. Data RAM occupies `0x1000–0x10ff`. A 32-bit store to `0x2000` issues a math command, with `cmd` in bits `[19:16]` and `din` in bits `[15:0]`. A word load from `0x2000` reads `{valid,busy}` in bits `[1:0]`; loads from `0x2004` and `0x2008` read the low and high result halves. `EBREAK` halts the core. This prototype has no interrupt, cache, debug interface or external memory bus. Programs are limited to 64 instructions in the browser.
 
 ## Reproduce
 
@@ -92,6 +100,7 @@ The ALU result updates two edges after the execute command. The CORDIC result up
 ## Project map
 
 - `rtl/` contains the synthesizable blocks and integrated top level.
+- `app/` contains the local browser frontend and simulation server.
 - `tests/` contains RTL, gate and mathematical verification.
 - `scripts/` runs physical design, assembles and checks pads, and estimates power.
 - `*.json` files set physical implementation constraints.
